@@ -10,7 +10,11 @@ recuperação de senha, sessão persistente em cookies, rota privada `/conta`
 (perfil, tradução/tema preferidos, consentimentos, exclusão de conta) e
 sincronização básica do perfil ao logar. Telefone/SMS, Apple e Microsoft
 aparecem na tela como "em breve", sem simular login. Planos/medalhas na conta
-são a Fase 2; grupos reais, Fase 3; IA de estudos, Fase 4; lojas, Fase 5.
+são a Fase 2; IA de estudos, Fase 4; lojas, Fase 5. **Grupos de estudo
+reais (Fase 3) implementados**: criar/entrar por convite ou grupo público,
+mural em tempo real, papéis dono/admin/moderador/membro, plano do grupo com
+progresso dos membros, metas coletivas, denúncia, bloqueio e moderação —
+requer a migração `0004_grupos.sql` aplicada.
 
 ## Rodar localmente
 
@@ -33,6 +37,8 @@ Aplique as migrações em ordem no SQL Editor do seu projeto (ou `supabase db pu
 2. `supabase/migrations/0002_permissoes.sql` — GRANTs de acesso da API
 3. `supabase/migrations/0003_fase1.sql` — trigger que cria o perfil no cadastro
    + seed dos 16 planos e 39 medalhas (idempotente, pode rodar de novo)
+4. `supabase/migrations/0004_grupos.sql` — grupos reais: metas, bloqueios,
+   políticas de dono/admin, resgate de convite, realtime do mural
 
 ## O que o Leonardo precisa configurar no painel do Supabase
 
