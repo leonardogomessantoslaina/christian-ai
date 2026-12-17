@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { BOOKS, TRANSLATIONS, fetchChapter } from "@/lib/bible";
+import PreferredTranslation from "@/components/PreferredTranslation";
 export const dynamic = "force-dynamic";
 export default async function Ler({ searchParams }: { searchParams: Promise<Record<string,string|undefined>> }) {
   const sp = await searchParams;
@@ -9,6 +11,7 @@ export default async function Ler({ searchParams }: { searchParams: Promise<Reco
   try { verses = await fetchChapter(translation.id, book, chapter); }
   catch (e:any) { error = e?.message ?? "Não foi possível carregar o capítulo."; }
   return (<>
+    <Suspense><PreferredTranslation /></Suspense>
     <h1>Leitor bíblico</h1>
     <form method="get">
       <label>Tradução (uso livre)

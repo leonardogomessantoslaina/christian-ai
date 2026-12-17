@@ -28,3 +28,17 @@ test("schema tem RLS e tabelas centrais", () => {
     assert.ok(sql.includes(`create table public.${t}`), t);
   assert.ok((sql.match(/enable row level security/g) ?? []).length >= 10);
 });
+test("fase 1: login real, consentimentos e migração 0003", () => {
+  const auth = readFileSync(new URL("../lib/auth.ts", import.meta.url), "utf8");
+  for (const kind of ["termos", "privacidade", "dado_sensivel_religioso", "comunicacoes"])
+    assert.ok(auth.includes(kind), kind);
+  const sql3 = readFileSync(new URL("../supabase/migrations/0003_fase1.sql", import.meta.url), "utf8");
+  assert.ok(sql3.includes("on_auth_user_created") && sql3.includes("handle_new_user"));
+  assert.ok(sql3.includes("insert into public.plans") && sql3.includes("insert into public.medals"));
+  assert.ok((sql3.match(/on conflict/g) ?? []).length >= 3, "seed idempotente");
+  for (const route of ["app/entrar/page.tsx", "app/cadastro/page.tsx", "app/conta/page.tsx",
+                       "app/auth/callback/route.ts", "app/api/conta/excluir/route.ts", "proxy.ts"])
+    assert.ok(readFileSync(new URL(`../${route}`, import.meta.url), "utf8").length > 0, route);
+  const del = readFileSync(new URL("../app/api/conta/excluir/route.ts", import.meta.url), "utf8");
+  assert.ok(!del.includes("NEXT_PUBLIC_SUPABASE_SERVICE"), "service_role nunca pública");
+});

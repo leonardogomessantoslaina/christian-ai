@@ -1,13 +1,16 @@
-# Christian AI — app (Fase 0: fundação local)
+# Christian AI — app (Fase 1: login real)
 
 Aplicativo web instalável (PWA) de leitura bíblica, planos de leitura, medalhas,
 grupos de estudo e estudos com IA — construído fora do Muse, em fases.
 Plano completo: `~/workspace/your_files/christian-ai-plano-do-app/christian-ai-plano-do-app.md`.
 
-**Estado atual: Fase 0.** O app abre e lê a Bíblia em traduções de uso livre,
-sem login. Login real é a Fase 1; planos/medalhas na conta, Fase 2; grupos
-reais, Fase 3; IA de estudos, Fase 4; lojas, Fase 5. Nada foi publicado,
-nenhum repositório foi criado e nenhuma conta externa foi aberta nesta fase.
+**Estado atual: Fase 1.** Login real com **e-mail e senha** e **Continuar com
+Google** (OAuth via Supabase), cadastro com consentimentos LGPD registrados,
+recuperação de senha, sessão persistente em cookies, rota privada `/conta`
+(perfil, tradução/tema preferidos, consentimentos, exclusão de conta) e
+sincronização básica do perfil ao logar. Telefone/SMS, Apple e Microsoft
+aparecem na tela como "em breve", sem simular login. Planos/medalhas na conta
+são a Fase 2; grupos reais, Fase 3; IA de estudos, Fase 4; lojas, Fase 5.
 
 ## Rodar localmente
 
@@ -15,23 +18,83 @@ Pré-requisito: Node.js 20+.
 
 ```bash
 npm install
-cp .env.example .env.local   # pode ficar vazio na Fase 0
+cp .env.example .env.local   # preencha URL e chave publicável do seu Supabase
 npm run dev                  # http://localhost:3000
 npm run build                # build de produção local
 npm test                     # testes do catálogo (livros, planos, medalhas, licenças)
 npm run typecheck
 ```
 
+## Banco de dados (Supabase)
+
+Aplique as migrações em ordem no SQL Editor do seu projeto (ou `supabase db push`):
+
+1. `supabase/migrations/0001_fundacao.sql` — tabelas + RLS
+2. `supabase/migrations/0002_permissoes.sql` — GRANTs de acesso da API
+3. `supabase/migrations/0003_fase1.sql` — trigger que cria o perfil no cadastro
+   + seed dos 16 planos e 39 medalhas (idempotente, pode rodar de novo)
+
+## O que o Leonardo precisa configurar no painel do Supabase
+
+### URLs de autenticação (obrigatório para os links funcionarem)
+
+Em **Authentication → URL Configuration**:
+
+- **Site URL**: `http://localhost:3000` no desenvolvimento; troque pelo domínio
+  real quando publicar.
+- **Redirect URLs**: adicione
+  - `http://localhost:3000/auth/callback`
+  - `https://SEU-DOMINIO/auth/callback` (quando houver domínio publicado)
+
+Sem isso, confirmação de e-mail, recuperação de senha e o retorno do Google
+são recusados pelo Supabase.
+
+### Login com Google
+
+O botão já está no app, mas só funciona depois de ativar o provedor:
+
+1. No **Google Cloud Console**, crie um projeto (ou use um existente) e, em
+   **APIs e serviços → Credenciais**, crie um **ID do cliente OAuth** do tipo
+   *Aplicativo da Web*.
+2. Em **URIs de redirecionamento autorizados** desse cliente, adicione a URL
+   de callback que o Supabase mostra na tela do provedor Google
+   (formato `https://SEU-PROJETO.supabase.co/auth/v1/callback`).
+3. No **Supabase → Authentication → Providers → Google**: ative o provedor e
+   cole o **Client ID** e o **Client Secret** do Google. O segredo fica só no
+   painel do Supabase — nunca no código nem por chat.
+4. Confira se as Redirect URLs acima incluem `/auth/callback` do app.
+
+### E-mail e senha
+
+Funciona sem configuração extra. Em **Authentication → Providers → Email**
+você decide se a confirmação por e-mail fica ligada (recomendado). Com ela
+ligada, o usuário confirma pelo link e os consentimentos aceitos no cadastro
+são gravados no primeiro login; desligada, a sessão começa na hora.
+
+### Exclusão completa da conta (opcional)
+
+`/api/conta/excluir` apaga todos os dados do usuário. Para apagar também o
+usuário de autenticação, defina `SUPABASE_SERVICE_ROLE_KEY` **somente no
+servidor** (variável de ambiente da hospedagem, nunca `NEXT_PUBLIC_`, nunca
+commitada). Sem ela, a rota apaga os dados, desconecta e avisa que o login
+restou para remoção manual em **Authentication → Users**.
+
 ## Estrutura
 
 ```
-app/                  rotas: / (início), /ler, /planos, /medalhas, /grupos, /configuracoes
-components/Logo.tsx   logo (livro aberto, cruz dourada, nós de circuito)
+app/                  rotas: / (início), /ler, /planos, /medalhas, /grupos,
+                      /configuracoes, /entrar, /cadastro, /recuperar-senha,
+                      /redefinir-senha, /conta (privada), /auth/callback,
+                      /api/conta/excluir
+proxy.ts              renova a sessão (cookies) e protege rotas privadas
+components/           Logo, AuthNav, ProfileSync, SocialButtons,
+                      ConsentCheckboxes, PreferredTranslation
 lib/bible.ts          catálogo de traduções livres + 66 livros + busca de capítulo
 lib/plans.ts          os 16 modelos de plano de leitura
 lib/medals.ts         catálogo de medalhas
-lib/supabase/         cliente Supabase (null sem variáveis — nenhum login fingido)
-supabase/migrations/  schema SQL inicial com RLS (aplicar no seu projeto Supabase)
+lib/auth.ts           erros pt-BR, validação, consentimentos LGPD, temas
+lib/supabase/         cliente do navegador (@supabase/ssr) e do servidor
+supabase/migrations/  0001 tabelas+RLS, 0002 permissões, 0003 trigger+seed
 docs/                 licenças bíblicas e checklist do que só o Leonardo cria
 tests/                testes automatizados do catálogo
 public/icons/         ícone do PWA
@@ -45,6 +108,7 @@ Traduções protegidas (NVI, ARA, NVT etc.) só entram com licença da editora.
 
 ## Próximos passos
 
-1. Leonardo: itens de `docs/checklist-leonardo.md` (domínio, GitHub, Supabase…).
-2. Fase 1: login real (e-mail, telefone, Google, Apple, Microsoft), perfil,
-   consentimento LGPD e sincronização de progresso/anotações.
+1. Aplicar `0003_fase1.sql` no Supabase e configurar URLs/provedor Google (acima).
+2. Fase 2: planos e medalhas na conta, progresso de leitura sincronizado.
+3. Telefone/SMS, Apple e Microsoft quando o Leonardo decidir (custos de SMS e
+   contas de desenvolvedor Apple/Microsoft envolvidos).

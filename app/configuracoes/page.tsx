@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { supabaseConfigured } from "@/lib/supabase/client";
 export default function Configuracoes(){return(<><h1>Configurações</h1>
-<div className="card"><h2>Conta</h2><p>{supabaseConfigured
-  ? "Supabase configurado por variáveis de ambiente. O login real (e-mail, telefone, Google, Apple, Microsoft) é a Fase 1."
-  : "Supabase ainda não configurado (.env.local vazio). Nesta Fase 0 o app funciona só com o leitor público, sem login."}</p></div>
-<div className="card"><h2>Aparência</h2><p>O tema segue o claro/escuro do aparelho. Temas de cor de fundo, fonte e tamanho da leitura entram com o perfil, na Fase 1.</p></div>
+<div className="card"><h2>Conta</h2>{supabaseConfigured
+  ? <p>Login real ativo (Fase 1): e-mail e senha ou Google. Perfil, consentimentos LGPD e exclusão de conta ficam em <Link href="/conta">Minha conta</Link>. Telefone (SMS), Apple e Microsoft chegam em fases seguintes.</p>
+  : <p>Supabase ainda não configurado (.env.local vazio). Sem isso o app funciona só com o leitor público, sem login.</p>}</div>
+<div className="card"><h2>Aparência e leitura</h2><p>Tema (aparelho, claro ou escuro) e tradução preferida são salvos no seu perfil em <Link href="/conta">Minha conta</Link> e aplicados ao entrar. Fonte e tamanho da leitura entram numa fase seguinte.</p></div>
 </>);}
