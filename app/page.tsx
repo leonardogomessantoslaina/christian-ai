@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import { BOOKS } from "@/lib/bible";
 import { CATALOG } from "@/lib/catalog";
 import { fetchChapterAny, translationByCode, verseOfDay } from "@/lib/reader";
@@ -21,8 +22,28 @@ export default function Home() {
   }, [code]);
   const readCount = new Set(state.readMarks.filter(r => !r.verse).map(r => `${r.book}:${r.chapter}`)).size;
   const pt = CATALOG.filter(t => t.language === "Portuguese").length;
+  // Porta de entrada para quem chega deslogado: convite para conhecer/criar conta,
+  // sem mudar a home de quem já usa o app.
+  const [loggedOut, setLoggedOut] = useState(false);
+  useEffect(() => {
+    const sb = supabaseBrowser();
+    if (!sb) { setLoggedOut(true); return; }
+    sb.auth.getUser().then(({ data }) => setLoggedOut(!data.user));
+  }, []);
   return (<>
     <h1>Christian AI</h1>
+    {loggedOut && (
+      <div className="card hero" style={{ textAlign: "center" }}>
+        <p className="hero-tagline">
+          Leia, compare e estude a Bíblia em <strong>{CATALOG.length} traduções</strong>,
+          com planos, medalhas e grupos de estudo — grátis para começar.
+        </p>
+        <div className="hero-cta">
+          <Link className="btn btn-primary" href="/cadastro">Começar grátis</Link>
+          <Link className="btn btn-ghost" href="/apresentacao">Conhecer o Christian AI</Link>
+        </div>
+      </div>
+    )}
     <div className="card vod">
       <p className="muted">Versículo do dia · {code}</p>
       <p className="verse big">{text || "Carregando…"}</p>

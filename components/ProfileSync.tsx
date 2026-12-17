@@ -4,14 +4,15 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import {
   CONSENT_VERSION,
   PENDING_CONSENTS_KEY,
+  PENDING_DISPLAY_NAME_KEY,
   PREFERRED_TRANSLATION_KEY,
   type ConsentKind,
   type Profile,
 } from "@/lib/auth";
 
 // Ao logar: carrega o perfil e aplica tradução/tema preferidos;
-// grava consentimentos pendentes do cadastro (quando o e-mail precisou
-// ser confirmado antes da primeira sessão).
+// grava nome e consentimentos pendentes do cadastro (Google ou quando o
+// e-mail precisou ser confirmado antes da primeira sessão).
 export default function ProfileSync() {
   useEffect(() => {
     const supabase = supabaseBrowser();
@@ -36,6 +37,14 @@ export default function ProfileSync() {
         if (mode === "claro" || mode === "escuro")
           document.documentElement.dataset.theme = mode;
         else delete document.documentElement.dataset.theme;
+      }
+      // Nome informado no cadastro com Google, aguardando a primeira sessão.
+      const pendingName = localStorage.getItem(PENDING_DISPLAY_NAME_KEY)?.trim();
+      if (pendingName) {
+        const { error } = await supabase!
+          .from("profiles")
+          .upsert({ id: userId, display_name: pendingName });
+        if (!error) localStorage.removeItem(PENDING_DISPLAY_NAME_KEY);
       }
       // Consentimentos aceitos no cadastro, aguardando a primeira sessão.
       const raw = localStorage.getItem(PENDING_CONSENTS_KEY);

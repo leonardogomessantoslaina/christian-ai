@@ -7,6 +7,7 @@ import {
   CONSENTS,
   CONSENT_VERSION,
   PENDING_CONSENTS_KEY,
+  PENDING_DISPLAY_NAME_KEY,
   authErrorPt,
   validateEmail,
   validatePassword,
@@ -28,6 +29,25 @@ export default function Cadastro() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
+  function missingConsentsError(): string | null {
+    const missing = CONSENTS.filter((c) => c.required && !consents[c.kind]);
+    return missing.length
+      ? `Para criar a conta, aceite: ${missing.map((c) => c.title).join(", ")}.`
+      : null;
+  }
+
+  // Cadastro com Google: nome e consentimentos LGPD são exigidos antes
+  // do redirecionamento; ficam pendentes neste aparelho e são gravados
+  // no primeiro login (ProfileSync), como na confirmação por e-mail.
+  function prepareGoogleSignup(): string | null {
+    if (!name.trim()) return "Informe seu nome de exibição.";
+    const consentError = missingConsentsError();
+    if (consentError) return consentError;
+    localStorage.setItem(PENDING_CONSENTS_KEY, JSON.stringify(consents));
+    localStorage.setItem(PENDING_DISPLAY_NAME_KEY, name.trim());
+    return null;
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) return setError("Informe seu nome de exibição.");
@@ -36,11 +56,8 @@ export default function Cadastro() {
     const passwordError = validatePassword(password);
     if (passwordError) return setError(passwordError);
     if (password !== confirm) return setError("As senhas não conferem.");
-    const missing = CONSENTS.filter((c) => c.required && !consents[c.kind]);
-    if (missing.length)
-      return setError(
-        `Para criar a conta, aceite: ${missing.map((c) => c.title).join(", ")}.`,
-      );
+    const consentError = missingConsentsError();
+    if (consentError) return setError(consentError);
     const supabase = supabaseBrowser();
     if (!supabase)
       return setError("Cadastro ainda não configurado neste ambiente (Supabase sem variáveis).");
@@ -96,9 +113,11 @@ export default function Cadastro() {
     <>
       <h1>Criar conta</h1>
       <div className="card auth-card">
-        <SocialButtons next="/conta" />
-        <p className="muted divisor">ou com e-mail e senha</p>
-        <form className="auth-form" onSubmit={submit} noValidate>
+        <form
+          className="auth-form"
+          onSubmit={(e) => e.preventDefault()}
+          noValidate
+        >
           <label>
             Nome de exibição
             <input
@@ -109,6 +128,18 @@ export default function Cadastro() {
               required
             />
           </label>
+          <p className="muted">
+            Ao criar a conta com Google ou e-mail, você concorda
+            com os <Link href="/termos">Termos de Serviço</Link> e com a{" "}
+            <Link href="/privacidade">Política de Privacidade</Link> do Christian
+            AI.
+          </p>
+          <ConsentCheckboxes value={consents} onChange={setConsents} />
+        </form>
+        <p className="muted divisor">crie sua conta com</p>
+        <SocialButtons next="/conta" beforeGoogle={prepareGoogleSignup} />
+        <p className="muted divisor">ou com e-mail e senha</p>
+        <form className="auth-form" onSubmit={submit} noValidate>
           <label>
             E-mail
             <input
@@ -139,12 +170,6 @@ export default function Cadastro() {
               required
             />
           </label>
-          <p className="muted">
-            Ao criar a conta ou continuar com o Google, você concorda com os{" "}
-            <Link href="/termos">Termos de Serviço</Link> e com a{" "}
-            <Link href="/privacidade">Política de Privacidade</Link> do Christian AI.
-          </p>
-          <ConsentCheckboxes value={consents} onChange={setConsents} />
           {error && (
             <p className="erro" role="alert">
               {error}

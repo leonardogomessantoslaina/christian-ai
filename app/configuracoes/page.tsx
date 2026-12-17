@@ -62,9 +62,9 @@ export default function Configuracoes() {
     </div>
     <div className="card">
       <h2>Conta</h2>
-      <p>Login real (e-mail e Google), perfil, consentimentos LGPD e exclusão de conta em{" "}
+      <p>Login real (Google e e-mail), perfil, consentimentos LGPD e exclusão de conta em{" "}
         <Link href="/conta">Minha conta</Link>. Sem login, tudo fica salvo neste aparelho e
-        migra para a conta no primeiro acesso. Telefone (SMS), Apple e Microsoft em breve.</p>
+        migra para a conta no primeiro acesso.</p>
     </div>
   </>);
 }

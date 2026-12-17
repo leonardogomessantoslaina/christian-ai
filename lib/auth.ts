@@ -89,13 +89,16 @@ export function authErrorPt(message: string | undefined | null): string {
     return "Já existe uma conta com este e-mail. Tente entrar ou recuperar a senha.";
   if (m.includes("password should be") || m.includes("weak password"))
     return "Senha fraca demais. Use pelo menos 8 caracteres, com letras e números.";
+  const waitSeconds = m.match(/only request this after (\d+) seconds?/);
+  if (waitSeconds)
+    return `Aguarde ${waitSeconds[1]} segundos para tentar de novo.`;
   if (m.includes("rate limit") || m.includes("too many requests"))
     return "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.";
-  if (m.includes("provider is not enabled") || m.includes("unsupported provider"))
-    return "Este método de login ainda não foi ativado no painel do Supabase. Use e-mail e senha por enquanto.";
+  if (m.includes("error sending") || m.includes("failed to send"))
+    return "Não conseguimos enviar o e-mail agora. Confira o endereço e tente de novo em instantes.";
   if (m.includes("network") || m.includes("fetch"))
     return "Falha de conexão. Verifique sua internet e tente de novo.";
-  if (m.includes("token has expired") || m.includes("otp_expired") || m.includes("expired"))
+  if (m.includes("token has expired") || m.includes("expired"))
     return "Este link expirou. Peça um novo link e tente de novo.";
   if (m.includes("same password"))
     return "A nova senha precisa ser diferente da atual.";
@@ -111,4 +114,5 @@ export function safeNext(next: string | null | undefined, fallback = "/conta"): 
 }
 
 export const PENDING_CONSENTS_KEY = "christian-ai:consentimentos-pendentes";
+export const PENDING_DISPLAY_NAME_KEY = "christian-ai:nome-pendente";
 export const PREFERRED_TRANSLATION_KEY = "christian-ai:traducao-preferida";

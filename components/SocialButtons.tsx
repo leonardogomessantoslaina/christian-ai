@@ -3,13 +3,24 @@ import { useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { authErrorPt, safeNext } from "@/lib/auth";
 
-// Google é o provedor social da Fase 1 (OAuth via Supabase).
-// Telefone/SMS, Apple e Microsoft aparecem como "em breve", sem simular login.
-export default function SocialButtons({ next }: { next?: string }) {
+// Google é o provedor social (OAuth via Supabase). Decisão do Leonardo:
+// só Google e e-mail por enquanto — sem botões Apple/Microsoft.
+export default function SocialButtons({
+  next,
+  beforeGoogle,
+}: {
+  next?: string;
+  beforeGoogle?: () => string | null;
+}) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function entrarComGoogle() {
+    const validationError = beforeGoogle?.();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
     const supabase = supabaseBrowser();
     if (!supabase) {
       setError("Login ainda não configurado neste ambiente (Supabase sem variáveis).");
@@ -33,15 +44,6 @@ export default function SocialButtons({ next }: { next?: string }) {
     <div className="social">
       <button type="button" className="btn-google" onClick={entrarComGoogle} disabled={busy}>
         {busy ? "Abrindo o Google…" : "Continuar com Google"}
-      </button>
-      <button type="button" disabled title="Chega numa próxima fase">
-        Continuar com telefone (SMS) — em breve
-      </button>
-      <button type="button" disabled title="Chega numa próxima fase">
-        Continuar com Apple — em breve
-      </button>
-      <button type="button" disabled title="Chega numa próxima fase">
-        Continuar com Microsoft — em breve
       </button>
       {error && (
         <p className="erro" role="alert">

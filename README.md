@@ -5,11 +5,11 @@ grupos de estudo e estudos com IA — construído fora do Muse, em fases.
 Plano completo: `~/workspace/your_files/christian-ai-plano-do-app/christian-ai-plano-do-app.md`.
 
 **Estado atual: Fase 1.** Login real com **e-mail e senha** e **Continuar com
-Google** (OAuth via Supabase), cadastro com consentimentos LGPD registrados,
-recuperação de senha, sessão persistente em cookies, rota privada `/conta`
-(perfil, tradução/tema preferidos, consentimentos, exclusão de conta) e
-sincronização básica do perfil ao logar. Telefone/SMS, Apple e Microsoft
-aparecem na tela como "em breve", sem simular login. Planos/medalhas na conta
+Google** (OAuth via Supabase), cadastro com nome e consentimentos LGPD
+registrados, recuperação de senha, sessão persistente em cookies, rota
+privada `/conta` (perfil, tradução/tema preferidos, consentimentos, exclusão
+de conta) e sincronização básica do perfil ao logar. Por decisão do Leonardo,
+só Google e e-mail por enquanto (sem Apple/Microsoft). Planos/medalhas na conta
 são a Fase 2; IA de estudos, Fase 4; lojas, Fase 5. **Grupos de estudo
 reais (Fase 3) implementados**: criar/entrar por convite ou grupo público,
 mural em tempo real, papéis dono/admin/moderador/membro, plano do grupo com
@@ -116,8 +116,8 @@ Traduções protegidas (NVI, ARA, NVT etc.) só entram com licença da editora.
 
 1. Aplicar `0003_fase1.sql` no Supabase e configurar URLs/provedor Google (acima).
 2. Fase 2: planos e medalhas na conta, progresso de leitura sincronizado.
-3. Telefone/SMS, Apple e Microsoft quando o Leonardo decidir (custos de SMS e
-   contas de desenvolvedor Apple/Microsoft envolvidos).
+3. Apple/Microsoft fora do escopo por enquanto; acesso só por Google
+   e e-mail.
 
 ## Paridade com o espaço original (restaurada em 2026-12-16)
 
@@ -134,3 +134,14 @@ Persistência: deslogado em localStorage; logado sincroniza com o Supabase
 conteúdo local migra para a conta no primeiro login.
 Aviso: traduções protegidas dependem de licença do editor para uso
 público/comercial; créditos da fonte aparecem junto ao texto.
+
+## Página de apresentação e monetização (2026-12-17)
+
+Rota pública `/apresentacao` para divulgação: hero, recursos reais, como
+funciona, planos Gratuito vs Premium (R$ 9,90/mês ou R$ 79,90/ano) e doações
+por Pix — modelo freemium com doações. A assinatura ainda NÃO está aberta:
+a página avisa "em breve", não simula pagamento nem coleta cartão; a chave
+Pix de doações entra na página quando configurada (nenhuma chave inventada).
+Compartilhamento por WhatsApp, copiar link e Web Share API, com metadados
+Open Graph/Twitter. Home deslogada mostra convite para `/apresentacao`.
+Premium cobra pelos recursos, nunca pelo texto de traduções protegidas.

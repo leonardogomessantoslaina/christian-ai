@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const bible = readFileSync(new URL("../lib/bible.ts", import.meta.url), "utf8");
 const plans = readFileSync(new URL("../lib/plans.ts", import.meta.url), "utf8");
@@ -42,6 +42,21 @@ test("fase 1: login real, consentimentos e migração 0003", () => {
   const del = readFileSync(new URL("../app/api/conta/excluir/route.ts", import.meta.url), "utf8");
   assert.ok(!del.includes("NEXT_PUBLIC_SUPABASE_SERVICE"), "service_role nunca pública");
 });
+test("acesso só com Google e e-mail, consentimentos e sem Apple/Microsoft", () => {
+  assert.ok(!existsSync(new URL("../components/PhoneLogin.tsx", import.meta.url)));
+  const social = readFileSync(new URL("../components/SocialButtons.tsx", import.meta.url), "utf8");
+  assert.ok(social.includes("Continuar com Google") && social.includes("beforeGoogle"));
+  assert.ok(!social.includes("Continuar com Apple") && !social.includes("Continuar com Microsoft"));
+  const cadastro = readFileSync(new URL("../app/cadastro/page.tsx", import.meta.url), "utf8");
+  assert.ok(cadastro.includes("prepareGoogleSignup"));
+  assert.ok(cadastro.includes("PENDING_CONSENTS_KEY") && cadastro.includes("PENDING_DISPLAY_NAME_KEY"));
+  assert.ok(cadastro.includes("Nome de exibição") && cadastro.includes("ConsentCheckboxes"));
+  for (const route of ["app/entrar/page.tsx", "app/cadastro/page.tsx", "app/layout.tsx",
+                       "app/configuracoes/page.tsx", "components/SocialButtons.tsx", "lib/auth.ts"]) {
+    const content = readFileSync(new URL(`../${route}`, import.meta.url), "utf8");
+    assert.ok(!/PhoneLogin|signInWithOtp|verifyOtp|\bSMS\b|celular/i.test(content), route);
+  }
+});
 test("paridade: catálogo completo, comparador e rotas restauradas", () => {
   const catalog = readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
   assert.ok((catalog.match(/language:"Portuguese"/g) ?? []).length >= 24, "24 em português");
@@ -50,4 +65,14 @@ test("paridade: catálogo completo, comparador e rotas restauradas", () => {
   for (const route of ["app/comparar/page.tsx", "app/notas/page.tsx", "app/estudos/page.tsx",
                        "app/esbocos/page.tsx", "lib/store.ts", "lib/planDays.ts", "lib/reader.ts"])
     assert.ok(readFileSync(new URL(`../${route}`, import.meta.url), "utf8").length > 0, route);
+});
+test("apresentação: freemium com doações, sem pagamento simulado", () => {
+  const page = readFileSync(new URL("../app/apresentacao/page.tsx", import.meta.url), "utf8");
+  for (const s of ["165 traduções", "R$ 9,90", "R$ 79,90", "Começar grátis",
+                   "assinatura Premium abre em breve", "chave Pix de doações está sendo configurada",
+                   "openGraph", "twitter", "/privacidade", "/termos"])
+    assert.ok(page.includes(s), s);
+  assert.ok(!/cartão de crédito|número do cartão|checkout/i.test(page), "sem coleta de pagamento");
+  const share = readFileSync(new URL("../components/ShareButtons.tsx", import.meta.url), "utf8");
+  assert.ok(share.includes("wa.me") && share.includes("navigator.share") && share.includes("clipboard"));
 });
