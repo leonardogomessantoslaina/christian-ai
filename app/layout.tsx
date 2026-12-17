@@ -23,7 +23,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <main>{children}</main>
     <footer>Textos servidos pela fonte pública bolls.life e, nas traduções livres, pela bible-api.com,
       com crédito junto ao texto. Traduções protegidas dependem de licença do editor para uso
-      público/comercial. Login real por e-mail e Google; telefone, Apple e Microsoft em breve.</footer>
+      público/comercial. Login real por e-mail e Google; telefone, Apple e Microsoft em breve.
+      <div style={{marginTop:10}}>
+        <Link href="/privacidade">Política de Privacidade</Link>{" · "}
+        <Link href="/termos">Termos de Serviço</Link>
+      </div></footer>
     <nav className="tabbar">
       {TABS.slice(0, 5).map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
       <Link href="/configuracoes">Mais</Link>

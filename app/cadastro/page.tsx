@@ -139,6 +139,11 @@ export default function Cadastro() {
               required
             />
           </label>
+          <p className="muted">
+            Ao criar a conta ou continuar com o Google, você concorda com os{" "}
+            <Link href="/termos">Termos de Serviço</Link> e com a{" "}
+            <Link href="/privacidade">Política de Privacidade</Link> do Christian AI.
+          </p>
           <ConsentCheckboxes value={consents} onChange={setConsents} />
           {error && (
             <p className="erro" role="alert">

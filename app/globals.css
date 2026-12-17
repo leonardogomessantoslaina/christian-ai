@@ -62,3 +62,14 @@ textarea{font:inherit;padding:9px 12px;border-radius:9px;border:1px solid var(--
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);z-index:20}
   .tabbar a{flex:1;text-align:center;padding:13px 2px;font-family:system-ui,sans-serif;font-size:13px;text-decoration:none}
 }
+/* Páginas públicas de Privacidade e Termos (OAuth Google) */
+.legal{line-height:1.7;font-size:16px}
+.legal h1{margin:0;font-size:28px;line-height:1.25}
+.legal h2{margin:28px 0 8px;font-size:20px;color:var(--accent)}
+.legal p{margin:10px 0}
+.legal ul{margin:10px 0;padding-left:22px}
+.legal li{margin:6px 0}
+.legal a{text-decoration:underline;text-underline-offset:3px}
+.legal hr{border:none;border-top:1px solid var(--border);margin:28px 0 14px}
+.legal-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.legal-head p{margin:4px 0 0}

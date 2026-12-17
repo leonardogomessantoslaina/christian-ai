@@ -76,6 +76,11 @@ function EntrarForm() {
           {" · "}
           Ainda não tem conta? <Link href="/cadastro">Criar conta</Link>
         </p>
+        <p className="muted">
+          <Link href="/privacidade">Política de Privacidade</Link>
+          {" · "}
+          <Link href="/termos">Termos de Serviço</Link>
+        </p>
       </div>
     </>
   );
