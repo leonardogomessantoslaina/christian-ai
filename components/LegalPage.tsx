@@ -16,7 +16,7 @@ export default function LegalPage({
         <Logo size={52} />
         <div>
           <h1>{title}</h1>
-          <p className="muted">Christian AI · Última atualização: 17 de dezembro de 2026</p>
+          <p className="muted">Brasa & Verso IA · Última atualização: 17 de dezembro de 2026</p>
         </div>
       </div>
       <p>{intro}</p>

@@ -22,7 +22,7 @@ export const CONSENTS: ConsentDef[] = [
   {
     kind: "termos",
     title: "Termos de uso",
-    text: "Li e aceito os Termos de Uso do Christian AI.",
+    text: "Li e aceito os Termos de Uso do Brasa & Verso IA.",
     required: true,
   },
   {
@@ -34,13 +34,13 @@ export const CONSENTS: ConsentDef[] = [
   {
     kind: "dado_sensivel_religioso",
     title: "Dado sensível: convicção religiosa (LGPD)",
-    text: "Autorizo, de forma específica e destacada, o tratamento dos dados que revelam minha convicção religiosa (leituras, anotações, destaques, estudos, esboços e participação em grupos de estudo) somente para o funcionamento do Christian AI, conforme a LGPD (Lei 13.709/2018, art. 11). Posso revogar esta autorização em Minha conta; ao revogar, esses dados deixam de ser tratados e posso excluí-los.",
+    text: "Autorizo, de forma específica e destacada, o tratamento dos dados que revelam minha convicção religiosa (leituras, anotações, destaques, estudos, esboços e participação em grupos de estudo) somente para o funcionamento do Brasa & Verso IA, conforme a LGPD (Lei 13.709/2018, art. 11). Posso revogar esta autorização em Minha conta; ao revogar, esses dados deixam de ser tratados e posso excluí-los.",
     required: true,
   },
   {
     kind: "comunicacoes",
     title: "Comunicações (opcional)",
-    text: "Quero receber e-mails sobre novidades, planos de leitura e lembretes do Christian AI. Posso cancelar quando quiser.",
+    text: "Quero receber e-mails sobre novidades, planos de leitura e lembretes do Brasa & Verso IA. Posso cancelar quando quiser.",
     required: false,
   },
 ];

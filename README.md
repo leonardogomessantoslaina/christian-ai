@@ -1,4 +1,4 @@
-# Christian AI — app (Fase 1: login real)
+# Brasa & Verso IA — app (Fase 1: login real)
 
 Aplicativo web instalável (PWA) de leitura bíblica, planos de leitura, medalhas,
 grupos de estudo e estudos com IA — construído fora do Muse, em fases.

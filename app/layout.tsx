@@ -7,15 +7,15 @@ import SettingsProvider from "@/components/SettingsProvider";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://christian-ai-leonardo-laina.vercel.app"),
-  title: "Christian AI",
+  title: "Brasa & Verso IA",
   description: "Leitura bíblica em todas as traduções, comparador de versões, planos, medalhas, grupos de estudo e estudos com IA.",
   openGraph: {
-    type: "website", locale: "pt_BR", siteName: "Christian AI",
-    title: "Christian AI — Leia, compare e estude a Bíblia, grátis",
+    type: "website", locale: "pt_BR", siteName: "Brasa & Verso IA",
+    title: "Brasa & Verso IA — Leia, compare e estude a Bíblia, grátis",
     description: "165 traduções (24 em português), comparador de versões, 16 planos, medalhas e grupos de estudo. Comece grátis.",
-    images: [{ url: "/icons/icon.svg", alt: "Christian AI" }],
+    images: [{ url: "/icons/icon.svg", alt: "Brasa & Verso IA" }],
   },
-  twitter: { card: "summary", title: "Christian AI", images: ["/icons/icon.svg"] },
+  twitter: { card: "summary", title: "Brasa & Verso IA", images: ["/icons/icon.svg"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 const TABS: [string, string][] = [
@@ -26,7 +26,7 @@ const TABS: [string, string][] = [
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="pt-BR"><body>
     <ProfileSync /><SettingsProvider />
-    <header><Logo /><strong className="brand">Christian AI</strong>
+    <header><Logo /><strong className="brand">Brasa & Verso IA</strong>
       <nav className="topnav">
         {TABS.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
         <AuthNav />

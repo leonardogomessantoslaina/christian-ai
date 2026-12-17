@@ -91,7 +91,7 @@ export default function Grupo({ params }: { params: Promise<{ id: string }> }) {
       expires_at: new Date(Date.now() + 30 * 864e5).toISOString() }), "Convite criado (válido por 30 dias)."); };
   const share = (code: string) => {
     const url = `${location.origin}/convite/${code}`;
-    const text = `Venha estudar a Bíblia comigo no grupo "${group.name}" do Christian AI: ${url} (código ${code})`;
+    const text = `Venha estudar a Bíblia comigo no grupo "${group.name}" do Brasa & Verso IA: ${url} (código ${code})`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   };
 

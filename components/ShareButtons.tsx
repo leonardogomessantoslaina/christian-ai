@@ -4,7 +4,7 @@ import { useState } from "react";
 // Compartilhar a página de apresentação: WhatsApp, copiar link e
 // compartilhamento nativo do aparelho (Web Share API, com fallback p/ copiar).
 const SHARE_TEXT =
-  "Conheça o Christian AI: leia a Bíblia em 165 traduções (24 em português), compare versões, siga planos de leitura, ganhe medalhas e estude em grupo. Comece grátis:";
+  "Conheça o Brasa & Verso IA: leia a Bíblia em 165 traduções (24 em português), compare versões, siga planos de leitura, ganhe medalhas e estude em grupo. Comece grátis:";
 
 export default function ShareButtons({ url }: { url: string }) {
   const [copied, setCopied] = useState(false);
@@ -29,7 +29,7 @@ export default function ShareButtons({ url }: { url: string }) {
   async function nativeShare() {
     if (typeof navigator !== "undefined" && "share" in navigator) {
       try {
-        await navigator.share({ title: "Christian AI", text: SHARE_TEXT, url });
+        await navigator.share({ title: "Brasa & Verso IA", text: SHARE_TEXT, url });
         return;
       } catch {
         /* usuário cancelou ou não suportado: cai para copiar */
@@ -39,7 +39,7 @@ export default function ShareButtons({ url }: { url: string }) {
   }
 
   return (
-    <div className="share-row" role="group" aria-label="Compartilhar o Christian AI">
+    <div className="share-row" role="group" aria-label="Compartilhar o Brasa & Verso IA">
       <a className="btn btn-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer">
         Compartilhar no WhatsApp
       </a>

@@ -3,13 +3,13 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import ShareButtons from "@/components/ShareButtons";
 
-// Página pública de apresentação/divulgação do Christian AI.
+// Página pública de apresentação/divulgação do Brasa & Verso IA.
 // Modelo: freemium com doações. A assinatura Premium ainda NÃO está aberta:
 // nada de pagamento simulado nem coleta de cartão aqui — o cadastro gratuito
 // já garante acesso, e o Premium entra quando o meio de pagamento estiver ligado.
 const SITE = "https://christian-ai-leonardo-laina.vercel.app";
 const PAGE_URL = `${SITE}/apresentacao`;
-const TITLE = "Christian AI — Leia, compare e estude a Bíblia, grátis";
+const TITLE = "Brasa & Verso IA — Leia, compare e estude a Bíblia, grátis";
 const DESCRIPTION =
   "165 traduções da Bíblia (24 em português), comparador de versões, 16 planos de leitura, notas, medalhas e grupos de estudo. Comece grátis, no celular, tablet ou computador.";
 
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "Christian AI",
+    siteName: "Brasa & Verso IA",
     title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
-    images: [{ url: "/icons/icon.svg", alt: "Christian AI — livro aberto com cruz dourada" }],
+    images: [{ url: "/icons/icon.svg", alt: "Brasa & Verso IA — livro aberto com cruz dourada" }],
   },
   twitter: {
     card: "summary",
@@ -54,10 +54,10 @@ const STEPS: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["O Christian AI é gratuito?", "Sim. Leitura nas traduções livres, comparador, busca, os 16 planos, notas, destaques, medalhas e um grupo de estudo são gratuitos para sempre. O Premium, quando abrir, adiciona recursos avançados — sem tirar nada do gratuito."],
+  ["O Brasa & Verso IA é gratuito?", "Sim. Leitura nas traduções livres, comparador, busca, os 16 planos, notas, destaques, medalhas e um grupo de estudo são gratuitos para sempre. O Premium, quando abrir, adiciona recursos avançados — sem tirar nada do gratuito."],
   ["Preciso de cartão para começar?", "Não. O cadastro gratuito não pede cartão nem dados de pagamento. A assinatura Premium ainda não está aberta; quando abrir, avisaremos dentro do aplicativo."],
   ["Quais traduções posso ler?", "O catálogo lista 165 traduções, 24 em português. As traduções de uso livre são lidas gratuitamente no aplicativo. Versões protegidas por direitos autorais aparecem no catálogo/guia e só terão texto quando houver licença do editor — o Premium cobra pelos recursos do aplicativo, nunca pelo texto protegido."],
-  ["Funciona no meu celular?", "Sim. O Christian AI se ajusta sozinho a celular, tablet, notebook e desktop, e pode ser instalado na tela inicial como aplicativo."],
+  ["Funciona no meu celular?", "Sim. O Brasa & Verso IA se ajusta sozinho a celular, tablet, notebook e desktop, e pode ser instalado na tela inicial como aplicativo."],
   ["Meus dados ficam privados?", "Suas notas, destaques e progresso são privados por padrão e sincronizam só na sua conta. Convicção religiosa é dado sensível pela LGPD: pedimos consentimento específico no cadastro, não vendemos dados e não fazemos publicidade direcionada por fé. Você pode excluir sua conta quando quiser."],
   ["Posso apoiar sem assinar?", "Sim, com doações avulsas por Pix, quando a chave estiver configurada nesta página. Doar é opcional e não muda seu acesso."],
 ];
@@ -67,7 +67,7 @@ export default function Apresentacao() {
     <div className="landing">
       <section className="hero">
         <Logo size={88} />
-        <h1>Christian AI</h1>
+        <h1>Brasa & Verso IA</h1>
         <p className="hero-tagline">
           Leia, compare e estude a Bíblia em <strong>165 traduções</strong> — com planos,
           medalhas e grupos de estudo, no celular, tablet ou computador.
@@ -148,9 +148,9 @@ export default function Apresentacao() {
       </section>
 
       <section className="card donate" aria-labelledby="doacoes">
-        <h2 id="doacoes">Apoie o Christian AI</h2>
+        <h2 id="doacoes">Apoie o Brasa & Verso IA</h2>
         <p>
-          O Christian AI é mantido de forma independente. Se ele tem abençoado a sua
+          O Brasa & Verso IA é mantido de forma independente. Se ele tem abençoado a sua
           leitura, você pode apoiar com uma doação avulsa por <strong>Pix</strong> —
           qualquer valor ajuda a manter servidores, novas traduções licenciadas e
           novos recursos. Doar é opcional e não altera o seu acesso.

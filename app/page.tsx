@@ -31,7 +31,7 @@ export default function Home() {
     sb.auth.getUser().then(({ data }) => setLoggedOut(!data.user));
   }, []);
   return (<>
-    <h1>Christian AI</h1>
+    <h1>Brasa & Verso IA</h1>
     {loggedOut && (
       <div className="card hero" style={{ textAlign: "center" }}>
         <p className="hero-tagline">
@@ -40,7 +40,7 @@ export default function Home() {
         </p>
         <div className="hero-cta">
           <Link className="btn btn-primary" href="/cadastro">Começar grátis</Link>
-          <Link className="btn btn-ghost" href="/apresentacao">Conhecer o Christian AI</Link>
+          <Link className="btn btn-ghost" href="/apresentacao">Conhecer o Brasa & Verso IA</Link>
         </div>
       </div>
     )}

@@ -3,20 +3,20 @@ import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade — Christian AI",
+  title: "Política de Privacidade — Brasa & Verso IA",
   description:
-    "Como o Christian AI coleta, usa, armazena e protege dados pessoais, incluindo login com Google e dados de leitura bíblica.",
+    "Como o Brasa & Verso IA coleta, usa, armazena e protege dados pessoais, incluindo login com Google e dados de leitura bíblica.",
 };
 
 export default function Privacidade() {
   return (
     <LegalPage
       title="Política de Privacidade"
-      intro="Esta Política explica, de forma direta, quais dados pessoais o Christian AI trata, para quê, com quem eles são compartilhados para o aplicativo funcionar e quais são os seus direitos. Ela se aplica ao site e ao aplicativo Christian AI."
+      intro="Esta Política explica, de forma direta, quais dados pessoais o Brasa & Verso IA trata, para quê, com quem eles são compartilhados para o aplicativo funcionar e quais são os seus direitos. Ela se aplica ao site e ao aplicativo Brasa & Verso IA."
     >
       <h2>1. Quem é o responsável</h2>
       <p>
-        O responsável pelo Christian AI é <strong>Leonardo Gomes Santos Laina</strong>, pessoa
+        O responsável pelo Brasa & Verso IA é <strong>Leonardo Gomes Santos Laina</strong>, pessoa
         física desenvolvedora do aplicativo. Solicitações sobre privacidade e sobre os seus dados
         podem ser feitas pelo próprio aplicativo, na área <Link href="/conta">Minha conta</Link>,
         onde também é possível gerenciar consentimentos e excluir a conta.
@@ -57,14 +57,14 @@ export default function Privacidade() {
 
       <h2>3. Login com Google</h2>
       <p>
-        Ao escolher “Continuar com Google”, o Christian AI solicita apenas as permissões básicas de
+        Ao escolher “Continuar com Google”, o Brasa & Verso IA solicita apenas as permissões básicas de
         identificação — nome, endereço de e-mail e foto de perfil (escopos de perfil e e-mail).
         Usamos essas informações somente para criar e identificar a sua conta, permitir o seu acesso
         e exibir o seu perfil no aplicativo. Não usamos os dados recebidos do Google para
         publicidade, não os vendemos e não os compartilhamos com terceiros para fins de marketing.
-        Você pode revogar o acesso do Christian AI à sua Conta do Google a qualquer momento nas
+        Você pode revogar o acesso do Brasa & Verso IA à sua Conta do Google a qualquer momento nas
         configurações de segurança da sua conta Google; a revogação não apaga automaticamente os
-        dados já salvos no Christian AI, que podem ser excluídos em Minha conta.
+        dados já salvos no Brasa & Verso IA, que podem ser excluídos em Minha conta.
       </p>
 
       <h2>4. Para que usamos os dados</h2>
@@ -84,8 +84,7 @@ export default function Privacidade() {
       <p>
         Leituras bíblicas, notas, destaques, estudos, esboços e participação em grupos podem revelar
         convicção religiosa. Pela Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018), esse é
-        um <strong>dado pessoal sensível</strong>. Por isso, o tratamento desses dados no Christian
-        AI depende do seu <strong>consentimento específico e destacado</strong>, solicitado no
+        um <strong>dado pessoal sensível</strong>. Por isso, o tratamento desses dados no Brasa & Verso IA depende do seu <strong>consentimento específico e destacado</strong>, solicitado no
         cadastro conforme o art. 11 da LGPD, e eles são usados somente para o funcionamento do
         aplicativo. Seus dados de estudo são privados por padrão: só ficam visíveis para outras
         pessoas quando você os compartilha, por exemplo ao publicar em um grupo.
@@ -176,7 +175,7 @@ export default function Privacidade() {
 
       <h2>12. Crianças e adolescentes</h2>
       <p>
-        O Christian AI deve ser usado em conformidade com a legislação aplicável. Crianças e
+        O Brasa & Verso IA deve ser usado em conformidade com a legislação aplicável. Crianças e
         adolescentes devem utilizá-lo com o conhecimento e o acompanhamento de seus responsáveis,
         quando exigido por lei, em especial para a criação de conta e participação em grupos.
       </p>

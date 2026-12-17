@@ -3,20 +3,20 @@ import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Termos de Serviço — Christian AI",
+  title: "Termos de Serviço — Brasa & Verso IA",
   description:
-    "Condições de uso do Christian AI: conta, leitura bíblica, grupos de estudo, conteúdo do usuário e licenças das traduções.",
+    "Condições de uso do Brasa & Verso IA: conta, leitura bíblica, grupos de estudo, conteúdo do usuário e licenças das traduções.",
 };
 
 export default function Termos() {
   return (
     <LegalPage
       title="Termos de Serviço"
-      intro="Estes Termos regulam o uso do site e do aplicativo Christian AI, de leitura e estudo bíblico. Ao criar uma conta ou usar o aplicativo, você concorda com estes Termos e com a Política de Privacidade."
+      intro="Estes Termos regulam o uso do site e do aplicativo Brasa & Verso IA, de leitura e estudo bíblico. Ao criar uma conta ou usar o aplicativo, você concorda com estes Termos e com a Política de Privacidade."
     >
       <h2>1. O serviço</h2>
       <p>
-        O Christian AI, mantido por <strong>Leonardo Gomes Santos Laina</strong>, oferece leitura da
+        O Brasa & Verso IA, mantido por <strong>Leonardo Gomes Santos Laina</strong>, oferece leitura da
         Bíblia em diversas traduções, comparador de versões, busca, planos de leitura, destaques,
         notas, estudos, esboços de pregação, medalhas e grupos de estudo. Alguns recursos podem ser
         disponibilizados, alterados ou descontinuados ao longo do tempo, e funções em
@@ -62,7 +62,7 @@ export default function Termos() {
         e qualquer uso que comprometa a segurança ou o funcionamento do serviço.
       </p>
       <p>
-        Administradores de grupo podem gerenciar membros e conteúdos do seu grupo. O Christian AI
+        Administradores de grupo podem gerenciar membros e conteúdos do seu grupo. O Brasa & Verso IA
         pode remover conteúdos, restringir recursos ou encerrar contas que violem estes Termos ou a
         lei, inclusive a partir de denúncias de usuários. Você pode denunciar conteúdos e sair de
         grupos a qualquer momento pelos recursos do aplicativo, quando disponíveis.
@@ -71,7 +71,7 @@ export default function Termos() {
       <h2>5. Seu conteúdo</h2>
       <p>
         Notas, destaques, estudos, esboços, mensagens e demais conteúdos criados por você continuam
-        sendo seus. Ao salvá-los ou publicá-los no aplicativo, você concede ao Christian AI uma
+        sendo seus. Ao salvá-los ou publicá-los no aplicativo, você concede ao Brasa & Verso IA uma
         licença limitada, não exclusiva e gratuita apenas para armazenar, processar e exibir esse
         conteúdo na medida necessária para operar o serviço — por exemplo, sincronizar entre seus
         aparelhos e mostrar a membros do grupo aquilo que você publicar em um grupo. Você é
@@ -91,7 +91,7 @@ export default function Termos() {
         no catálogo ou guia, sem o texto integral.
       </p>
       <p>
-        O nome, o logotipo e a identidade visual do Christian AI não podem ser usados para sugerir
+        O nome, o logotipo e a identidade visual do Brasa & Verso IA não podem ser usados para sugerir
         vínculo ou endosso sem autorização prévia.
       </p>
 
@@ -114,7 +114,7 @@ export default function Termos() {
 
       <h2>9. Limitação de responsabilidade</h2>
       <p>
-        Na máxima extensão permitida pela lei, o Christian AI não se responsabiliza por danos
+        Na máxima extensão permitida pela lei, o Brasa & Verso IA não se responsabiliza por danos
         indiretos decorrentes do uso ou da impossibilidade de uso do aplicativo, por conteúdos
         publicados por usuários em grupos, por decisões tomadas com base em estudos ou sugestões do
         aplicativo, nem por serviços de terceiros (como provedores de login e fontes de texto).
@@ -141,7 +141,7 @@ export default function Termos() {
       <p>
         Podemos atualizar estes Termos para refletir mudanças no serviço ou na legislação. A versão
         vigente fica publicada nesta página, com a data de atualização. Alterações relevantes serão
-        comunicadas no aplicativo; continuar usando o Christian AI após a publicação significa
+        comunicadas no aplicativo; continuar usando o Brasa & Verso IA após a publicação significa
         concordar com a nova versão. Se você não concordar, pode excluir sua conta.
       </p>
 
