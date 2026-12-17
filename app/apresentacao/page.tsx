@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import ShareButtons from "@/components/ShareButtons";
+import { billingPublicState } from "@/lib/billing/config";
 
 // Página pública de apresentação/divulgação do Brasa & Verso IA.
 // Modelo: freemium com doações. A assinatura Premium ainda NÃO está aberta:
@@ -63,6 +64,7 @@ const FAQ: [string, string][] = [
 ];
 
 export default function Apresentacao() {
+  const billing = billingPublicState();
   return (
     <div className="landing">
       <section className="hero">
@@ -122,7 +124,7 @@ export default function Apresentacao() {
             <Link className="btn btn-primary" href="/cadastro">Criar conta grátis</Link>
           </article>
           <article className="card price-card price-premium">
-            <p className="price-badge">Em breve</p>
+            <p className="price-badge">{billing.premiumEnabled ? "Mercado Pago" : "Em breve"}</p>
             <h3>Premium</h3>
             <p className="price">R$ 9,90<span>/mês</span></p>
             <p className="muted">ou R$ 79,90/ano</p>
@@ -133,11 +135,24 @@ export default function Apresentacao() {
               <li>Grupos de estudo ilimitados</li>
               <li>Personalização completa</li>
             </ul>
-            <p className="muted">
-              A assinatura Premium abre em breve. Crie sua conta gratuita agora:
-              seu acesso já está garantido e você será avisado quando ela abrir.
-            </p>
-            <Link className="btn btn-ghost" href="/cadastro">Garantir meu acesso grátis</Link>
+            {billing.premiumEnabled ? (
+              <>
+                <p className="muted">
+                  Assinatura para maiores de 18 anos, paga no checkout seguro
+                  do Mercado Pago. Entre na sua conta para assinar e cancelar
+                  quando quiser.
+                </p>
+                <Link className="btn btn-primary" href="/conta">Assinar Premium</Link>
+              </>
+            ) : (
+              <>
+                <p className="muted">
+                  A assinatura Premium abre em breve. Crie sua conta gratuita agora:
+                  seu acesso já está garantido e você será avisado quando ela abrir.
+                </p>
+                <Link className="btn btn-ghost" href="/cadastro">Garantir meu acesso grátis</Link>
+              </>
+            )}
           </article>
         </div>
         <p className="muted license-note">
@@ -155,10 +170,16 @@ export default function Apresentacao() {
           qualquer valor ajuda a manter servidores, novas traduções licenciadas e
           novos recursos. Doar é opcional e não altera o seu acesso.
         </p>
-        <p className="muted">
-          A chave Pix de doações está sendo configurada e aparecerá aqui em breve.
-          Enquanto isso, a melhor ajuda é compartilhar com amigos e com a sua igreja:
-        </p>
+        {billing.pixDonationKey ? (
+          <p>
+            Chave Pix de doações: <strong>{billing.pixDonationKey}</strong>
+          </p>
+        ) : (
+          <p className="muted">
+            A chave Pix de doações está sendo configurada e aparecerá aqui em breve.
+            Enquanto isso, a melhor ajuda é compartilhar com amigos e com a sua igreja:
+          </p>
+        )}
         <ShareButtons url={PAGE_URL} />
       </section>
 

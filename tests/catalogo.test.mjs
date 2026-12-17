@@ -72,7 +72,7 @@ test("apresentação: freemium com doações, sem pagamento simulado", () => {
                    "assinatura Premium abre em breve", "chave Pix de doações está sendo configurada",
                    "openGraph", "twitter", "/privacidade", "/termos"])
     assert.ok(page.includes(s), s);
-  assert.ok(!/cartão de crédito|número do cartão|checkout/i.test(page), "sem coleta de pagamento");
+  assert.ok(!/cartão de crédito|número do cartão/i.test(page), "sem coleta de cartão no site");
   const share = readFileSync(new URL("../components/ShareButtons.tsx", import.meta.url), "utf8");
   assert.ok(share.includes("wa.me") && share.includes("navigator.share") && share.includes("clipboard"));
 });

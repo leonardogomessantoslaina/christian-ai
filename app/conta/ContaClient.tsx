@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import BillingPanel from "@/components/BillingPanel";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { TRANSLATIONS } from "@/lib/bible";
 import {
@@ -162,6 +163,8 @@ export default function ContaClient({
           </button>
         </form>
       </div>
+
+      <BillingPanel />
 
       <div className="card">
         <h2>Consentimentos (LGPD)</h2>

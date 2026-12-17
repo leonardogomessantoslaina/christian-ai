@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test tests/catalogo.test.mjs",
+    "test": "node --test tests/catalogo.test.mjs tests/billing.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
