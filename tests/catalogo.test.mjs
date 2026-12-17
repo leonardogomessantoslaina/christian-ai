@@ -42,3 +42,12 @@ test("fase 1: login real, consentimentos e migração 0003", () => {
   const del = readFileSync(new URL("../app/api/conta/excluir/route.ts", import.meta.url), "utf8");
   assert.ok(!del.includes("NEXT_PUBLIC_SUPABASE_SERVICE"), "service_role nunca pública");
 });
+test("paridade: catálogo completo, comparador e rotas restauradas", () => {
+  const catalog = readFileSync(new URL("../lib/catalog.ts", import.meta.url), "utf8");
+  assert.ok((catalog.match(/language:"Portuguese"/g) ?? []).length >= 24, "24 em português");
+  assert.ok((catalog.match(/code:"/g) ?? []).length >= 159, "catálogo completo");
+  assert.ok(catalog.includes("PT_GUIDE") && catalog.includes("UNAVAILABLE_GUIDE"));
+  for (const route of ["app/comparar/page.tsx", "app/notas/page.tsx", "app/estudos/page.tsx",
+                       "app/esbocos/page.tsx", "lib/store.ts", "lib/planDays.ts", "lib/reader.ts"])
+    assert.ok(readFileSync(new URL(`../${route}`, import.meta.url), "utf8").length > 0, route);
+});

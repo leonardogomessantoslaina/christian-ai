@@ -112,3 +112,19 @@ Traduções protegidas (NVI, ARA, NVT etc.) só entram com licença da editora.
 2. Fase 2: planos e medalhas na conta, progresso de leitura sincronizado.
 3. Telefone/SMS, Apple e Microsoft quando o Leonardo decidir (custos de SMS e
    contas de desenvolvedor Apple/Microsoft envolvidos).
+
+## Paridade com o espaço original (restaurada em 2026-12-16)
+
+Catálogo completo de traduções (bolls.life + traduções livres da bible-api.com,
+24 em português primeiro, guia de estilos e versões sem texto liberado marcadas),
+leitor com AT/NT por categorias, busca por referência e palavra-chave, versículo
+do dia, comparador de versões lado a lado, destaques, notas, marcas de lido em
+12 cores, progresso x/1189, 16 planos com dia a dia e marcação, esboços de
+pregação, biblioteca de estudos (IA na fase 4), medalhas por progresso,
+configurações (logo em 5 variantes, 11 temas, cores personalizadas, fonte/
+tamanho/espaçamento, tradução padrão) e navegação por abas.
+Persistência: deslogado em localStorage; logado sincroniza com o Supabase
+(notes, highlights, reading_progress, planos, studies, profiles.theme) e o
+conteúdo local migra para a conta no primeiro login.
+Aviso: traduções protegidas dependem de licença do editor para uso
+público/comercial; créditos da fonte aparecem junto ao texto.

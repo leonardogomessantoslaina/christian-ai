@@ -33,3 +33,32 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .consent-row p{margin:0;font-size:14px;line-height:1.5}
 .danger{border-color:#b3261e}
 .btn-danger{background:#b3261e}
+/* Paridade com o espaço original */
+.verse{font-family:var(--read-font,Georgia,serif);font-size:var(--read-size,18px);line-height:var(--read-lh,1.75);cursor:pointer;padding:2px 8px;border-radius:8px}
+.verse.focus{outline:2px solid var(--gold)}
+.verse.big{font-size:calc(var(--read-size,18px) + 6px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 13px;text-decoration:none;font-family:system-ui,sans-serif;font-size:14px}
+.chip.selected{background:var(--accent);color:#fff}
+.chip.num{min-width:44px;text-align:center}
+.swatch{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);padding:0}
+.searchbar{display:flex;gap:10px;margin:14px 0}.searchbar input{flex:1}
+.picker{margin:12px 0}.picker-btn{width:100%;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.picker-list{max-height:420px;overflow:auto}
+.picker-item{display:block;width:100%;text-align:left;background:none;color:var(--text);border:none;border-bottom:1px solid var(--border);border-radius:0;padding:9px 6px;font-family:system-ui,sans-serif;font-size:14px}
+.picker-item.selected{background:var(--bg);font-weight:700}
+.compare{display:grid;gap:18px;overflow-x:auto}
+.compare-col{min-width:220px}
+.plan-day{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--border);padding:9px 0}
+.plan-day.today{background:var(--bg);border-radius:8px;padding:9px}
+.medal{opacity:.75}.medal.earned{opacity:1;border-color:var(--gold)}
+.verse-tools{border-top:2px solid var(--gold);margin-top:16px;padding-top:10px}
+textarea{font:inherit;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);width:100%}
+.tabbar{display:none}
+@media (max-width:760px){
+  .topnav{display:none}
+  main{padding-bottom:96px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);z-index:20}
+  .tabbar a{flex:1;text-align:center;padding:13px 2px;font-family:system-ui,sans-serif;font-size:13px;text-decoration:none}
+}

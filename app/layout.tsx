@@ -3,17 +3,30 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import AuthNav from "@/components/AuthNav";
 import ProfileSync from "@/components/ProfileSync";
+import SettingsProvider from "@/components/SettingsProvider";
 import "./globals.css";
 export const metadata: Metadata = { title: "Christian AI",
-  description: "Leitura bíblica, planos, medalhas, grupos de estudo e estudos com IA." };
+  description: "Leitura bíblica em todas as traduções, comparador de versões, planos, medalhas, grupos de estudo e estudos com IA." };
+const TABS: [string, string][] = [
+  ["/", "Início"], ["/ler", "Ler"], ["/comparar", "Comparar"], ["/planos", "Planos"],
+  ["/notas", "Notas"], ["/estudos", "Estudos"], ["/esbocos", "Esboços"],
+  ["/medalhas", "Medalhas"], ["/grupos", "Grupos"], ["/configuracoes", "Configurações"],
+];
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="pt-BR"><body>
-    <ProfileSync />
+    <ProfileSync /><SettingsProvider />
     <header><Logo /><strong style={{fontSize:20}}>Christian AI</strong>
-      <nav><Link href="/ler">Ler</Link><Link href="/planos">Planos</Link>
-      <Link href="/medalhas">Medalhas</Link><Link href="/grupos">Grupos</Link>
-      <Link href="/configuracoes">Configurações</Link><AuthNav /></nav></header>
+      <nav className="topnav">
+        {TABS.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+        <AuthNav />
+      </nav></header>
     <main>{children}</main>
-    <footer>Texto bíblico somente de traduções de uso livre/domínio público, com fonte e licença junto ao texto. Fase 1 — login real (e-mail e Google); telefone, Apple e Microsoft em breve.</footer>
+    <footer>Textos servidos pela fonte pública bolls.life e, nas traduções livres, pela bible-api.com,
+      com crédito junto ao texto. Traduções protegidas dependem de licença do editor para uso
+      público/comercial. Login real por e-mail e Google; telefone, Apple e Microsoft em breve.</footer>
+    <nav className="tabbar">
+      {TABS.slice(0, 5).map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+      <Link href="/configuracoes">Mais</Link>
+    </nav>
   </body></html>);
 }
