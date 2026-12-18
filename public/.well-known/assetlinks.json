@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.christianai.twa",
+    "sha256_cert_fingerprints": ["36:1C:6D:46:C6:C7:64:E6:82:EC:8F:3A:AE:A1:93:76:7C:4D:4B:B4:86:EF:A8:60:2E:0F:A6:B0:D6:21:C4:4B"]
+  }
+}]
